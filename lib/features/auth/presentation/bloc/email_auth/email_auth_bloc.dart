@@ -10,7 +10,6 @@ class EmailAuthBloc extends Bloc<EmailAuthEvent, EmailAuthState> {
     : super(const EmailAuthInitial()) {
     on<SignUpWithEmailEvent>(_onSignUpWithEmail);
     on<SignInWithEmailEvent>(_onSignInWithEmail);
-    on<ResetPasswordEvent>(_onResetPassword);
     on<SendMagicLinkEvent>(_onSendMagicLink);
   }
 
@@ -21,8 +20,11 @@ class EmailAuthBloc extends Bloc<EmailAuthEvent, EmailAuthState> {
     emit(const EmailAuthLoading());
 
     final result = await emailAuthRepository.signUpWithEmail(
-      email: event.email,
-      password: event.password,
+      param: AuthParam(
+        email: event.email,
+        name: event.name,
+        password: event.password,
+      ),
     );
 
     result.fold(
@@ -48,19 +50,7 @@ class EmailAuthBloc extends Bloc<EmailAuthEvent, EmailAuthState> {
     );
   }
 
-  Future<void> _onResetPassword(
-    ResetPasswordEvent event,
-    Emitter<EmailAuthState> emit,
-  ) async {
-    emit(const EmailAuthLoading());
 
-    final result = await emailAuthRepository.resetPassword(email: event.email);
-
-    result.fold(
-      (failure) => emit(EmailAuthError(message: failure.message)),
-      (_) => emit(const EmailSent(message: 'Password reset email sent')),
-    );
-  }
 
   Future<void> _onSendMagicLink(
     SendMagicLinkEvent event,

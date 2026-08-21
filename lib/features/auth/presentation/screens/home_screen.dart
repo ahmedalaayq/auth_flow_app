@@ -1,7 +1,7 @@
 import 'package:auth_flow_app/features/auth/presentation/bloc/session/session_bloc.dart';
 import 'package:auth_flow_app/features/auth/presentation/bloc/session/session_event.dart';
 import 'package:auth_flow_app/features/auth/presentation/bloc/session/session_state.dart';
-import 'package:auth_flow_app/features/auth/presentation/screens/login_screen.dart';
+import 'package:auth_flow_app/features/auth/presentation/screens/login_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -28,7 +28,7 @@ class HomePage extends StatelessWidget {
             Navigator.of(context).push(
               MaterialPageRoute(
                 builder: (BuildContext context) {
-                  return const LoginPage();
+                  return const LoginView();
                 },
               ),
             );
@@ -90,7 +90,7 @@ class HomePage extends StatelessWidget {
             );
           }
 
-          return const Center(child: Text('Please login to continue'));
+          return const Center(child: Text('Home Screen'));
         },
       ),
     );
