@@ -4,6 +4,7 @@ abstract class EmailAuthDataSource {
   Future<UserModel> signUpWithEmail({
     required String email,
     required String password,
+    String? name,
   });
 
   Future<UserModel> signInWithEmail({
@@ -11,9 +12,12 @@ abstract class EmailAuthDataSource {
     required String password,
   });
 
-  Future<void> resetPassword({required String email});
 
-  Future<void> verifyEmail({required String token});
+   Future<void> sendResetPassword({required String email});
+
+  Future<UserModel> verifyPasswordResetOtp({required String email,required String otp});
+
+  Future<void> updatePassword({required String newPassword});
 
   Future<void> sendMagicLink({required String email});
 }

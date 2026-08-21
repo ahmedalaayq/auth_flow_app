@@ -1,21 +1,30 @@
 import 'package:auth_flow_app/core/error/exceptions.dart';
-import 'package:auth_flow_app/features/auth/data/datasources/auth_client.dart';
+import 'package:auth_flow_app/core/network/supabase/auth_client.dart';
 import 'package:auth_flow_app/features/auth/data/datasources/email_auth_datasource.dart';
 import 'package:auth_flow_app/features/auth/data/models/user_model.dart';
 
 class EmailAuthDataSourceImpl implements EmailAuthDataSource {
   final AuthClient _authClient;
 
-  EmailAuthDataSourceImpl(this._authClient);
+  EmailAuthDataSourceImpl({required AuthClient authClient})
+    : _authClient = authClient;
 
   @override
   Future<UserModel> signUpWithEmail({
     required String email,
     required String password,
+    String? name,
   }) async {
     try {
-      // TODO: Implement signUpWithEmail
-      throw UnimplementedError('signUpWithEmail not implemented yet');
+      final response = await _authClient.signUp(
+        email: email,
+        password: password,
+        name: name ?? '',
+      );
+      if (response.user == null) {
+        throw AuthException('Signup Failed - No User Found');
+      }
+      return UserModel.fromUser(response.user!);
     } on AuthException {
       rethrow;
     } catch (e) {
@@ -29,8 +38,11 @@ class EmailAuthDataSourceImpl implements EmailAuthDataSource {
     required String password,
   }) async {
     try {
-      // TODO: Implement signInWithEmail
-      throw UnimplementedError('signInWithEmail not implemented yet');
+      final response = await _authClient.signIn(
+        email: email,
+        password: password,
+      );
+      return UserModel.fromUser(response.user!);
     } on AuthException {
       rethrow;
     } catch (e) {
@@ -39,10 +51,9 @@ class EmailAuthDataSourceImpl implements EmailAuthDataSource {
   }
 
   @override
-  Future<void> resetPassword({required String email}) async {
+  Future<void> sendResetPassword({required String email}) async {
     try {
-      // TODO: Implement resetPassword
-      throw UnimplementedError('resetPassword not implemented yet');
+      await _authClient.sendResetPassword(email: email);
     } on AuthException {
       rethrow;
     } catch (e) {
@@ -51,14 +62,23 @@ class EmailAuthDataSourceImpl implements EmailAuthDataSource {
   }
 
   @override
-  Future<void> verifyEmail({required String token}) async {
+  Future<UserModel> verifyPasswordResetOtp({
+    required String email,
+    required String otp,
+  }) async {
     try {
-      // TODO: Implement verifyEmail
-      throw UnimplementedError('verifyEmail not implemented yet');
+      final response = await _authClient.verifyPasswordResetOtp(
+        email: email,
+        otp: otp,
+      );
+      if (response.user == null) {
+        throw AuthException('Invalid Otp or Expire');
+      }
+      return UserModel.fromUser(response.user!);
     } on AuthException {
       rethrow;
     } catch (e) {
-      throw ServerException('Failed to verify email: ${e.toString()}');
+      throw ServerException('Failed to verify Otp: ${e.toString()}');
     }
   }
 
@@ -71,6 +91,19 @@ class EmailAuthDataSourceImpl implements EmailAuthDataSource {
       rethrow;
     } catch (e) {
       throw ServerException('Failed to send magic link: ${e.toString()}');
+    }
+  }
+
+  @override
+  Future<void> updatePassword({required String newPassword}) async {
+    try {
+      await _authClient.updatePassword(
+        newPassword: newPassword,
+      );
+    } on AuthException {
+      rethrow;
+    }catch(e){
+      throw ServerException('Failed to Update Password: ${e.toString()}');
     }
   }
 }
