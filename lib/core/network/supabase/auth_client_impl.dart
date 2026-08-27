@@ -42,9 +42,7 @@ class AuthClientImpl implements AuthClient {
 
   @override
   Future<void> updatePassword({required String newPassword}) async {
-     await _goTrueClient.updateUser(
-      UserAttributes(password: newPassword),
-    );
+    await _goTrueClient.updateUser(UserAttributes(password: newPassword));
   }
 
   @override
@@ -56,6 +54,19 @@ class AuthClientImpl implements AuthClient {
       type: OtpType.recovery,
       email: email,
       token: otp,
+    );
+  }
+
+  @override
+  Future<AuthResponse> signInWithIdToken({
+    required OAuthProvider provider,
+    required String idToken,
+    required String nonce,
+  }) async {
+    return await _goTrueClient.signInWithIdToken(
+      provider: provider,
+      idToken: idToken,
+      nonce: nonce,
     );
   }
 }

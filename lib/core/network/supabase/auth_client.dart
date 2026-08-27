@@ -19,8 +19,11 @@ abstract class AuthClient {
 
   Future<AuthResponse> verifyPasswordResetOtp({
     required String email,
-    required String otp ,
+    required String otp,
   });
 
   Future<void> updatePassword({required String newPassword});
+
+  Future<AuthResponse> signInWithIdToken(
+      {required OAuthProvider provider, required String idToken, required String nonce});
 }
