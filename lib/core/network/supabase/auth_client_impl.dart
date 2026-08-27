@@ -58,4 +58,10 @@ class AuthClientImpl implements AuthClient {
       token: otp,
     );
   }
+
+  @override
+  Future<AuthResponse> signInWithIdToken(
+      {required OAuthProvider provider, required String idToken, String? nonce}) async{
+    return await _goTrueClient.signInWithIdToken(provider: provider, idToken: idToken,nonce: nonce);
+  }
 }

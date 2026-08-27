@@ -24,6 +24,7 @@ import 'package:auth_flow_app/features/auth/domain/repositories/social_auth_repo
 import 'package:auth_flow_app/features/auth/presentation/bloc/email_auth/email_auth_bloc.dart';
 import 'package:auth_flow_app/features/auth/presentation/bloc/phone_auth/phone_auth_bloc.dart';
 import 'package:auth_flow_app/features/auth/presentation/bloc/profile/profile_bloc.dart';
+import 'package:auth_flow_app/features/auth/presentation/bloc/reset_password/reset_password_bloc.dart';
 import 'package:auth_flow_app/features/auth/presentation/bloc/session/session_bloc.dart';
 import 'package:auth_flow_app/features/auth/presentation/bloc/social_auth/social_auth_bloc.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -71,4 +72,5 @@ Future<void> authInjectionContainer() async {
   sl.registerFactory(() => PhoneAuthBloc(phoneAuthRepository: sl()));
   sl.registerFactory(() => SessionBloc(sessionRepository: sl()));
   sl.registerFactory(() => ProfileBloc(profileRepository: sl()));
+  sl.registerFactory(() => ResetPasswordBloc(emailAuthRepository: sl()));
 }
