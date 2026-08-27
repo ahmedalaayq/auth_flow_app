@@ -1,7 +1,10 @@
 import 'package:auth_flow_app/features/auth/domain/repositories/email_auth_repository.dart';
-import 'package:auth_flow_app/features/auth/presentation/bloc/email_auth/email_auth_event.dart';
-import 'package:auth_flow_app/features/auth/presentation/bloc/email_auth/email_auth_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:equatable/equatable.dart';
+
+import '../../../domain/entities/user_entity.dart';
+part 'email_auth_event.dart';
+part 'email_auth_state.dart';
 
 class EmailAuthBloc extends Bloc<EmailAuthEvent, EmailAuthState> {
   final EmailAuthRepository emailAuthRepository;

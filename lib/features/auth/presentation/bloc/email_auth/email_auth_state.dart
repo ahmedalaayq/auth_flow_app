@@ -1,5 +1,4 @@
-import 'package:equatable/equatable.dart';
-import 'package:auth_flow_app/features/auth/domain/entities/user_entity.dart';
+part of 'email_auth_bloc.dart';
 
 abstract class EmailAuthState extends Equatable {
   const EmailAuthState();

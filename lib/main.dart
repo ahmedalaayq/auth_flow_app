@@ -1,4 +1,5 @@
 import 'package:auth_flow_app/core/constants/app_constants.dart';
+import 'package:auth_flow_app/features/auth/presentation/screens/reset_password_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:auth_flow_app/core/di/injection_container.dart';
@@ -11,6 +12,8 @@ import 'package:auth_flow_app/features/auth/presentation/screens/signup_screen.d
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import 'features/auth/presentation/bloc/reset_password/reset_password_bloc.dart';
+
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
@@ -18,7 +21,10 @@ void main() async {
 
   await dotenv.load(fileName: '.env');
 
-  await Supabase.initialize(url: AppConstants.supabaseUrl,publishableKey: AppConstants.supabasePublishableKey);
+  await Supabase.initialize(
+    url: AppConstants.supabaseUrl,
+    publishableKey: AppConstants.supabasePublishableKey,
+  );
 
   runApp(const MyApp());
 }
@@ -42,6 +48,12 @@ class MyApp extends StatelessWidget {
           '/login': (context) => const LoginView(),
           '/signup': (context) => const SignupPage(),
           '/home': (context) => const HomePage(),
+          '/reset-password': (context) => BlocProvider(
+            create: (_) => sl<ResetPasswordBloc>(),
+            child: ResetPasswordView(
+
+            ),
+          ),
         },
       ),
     );
@@ -57,9 +69,7 @@ class AuthWrapper extends StatelessWidget {
       builder: (context, state) {
         if (state is SessionLoading || state is SessionInitial) {
           return const Scaffold(
-            body: Center(
-              child: CircularProgressIndicator(),
-            ),
+            body: Center(child: CircularProgressIndicator()),
           );
         } else if (state is Authenticated) {
           return const HomePage();

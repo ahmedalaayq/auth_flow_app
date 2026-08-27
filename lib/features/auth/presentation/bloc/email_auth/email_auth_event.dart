@@ -1,5 +1,4 @@
-import 'package:equatable/equatable.dart';
-
+part of 'email_auth_bloc.dart';
 abstract class EmailAuthEvent extends Equatable {
   const EmailAuthEvent();
 
